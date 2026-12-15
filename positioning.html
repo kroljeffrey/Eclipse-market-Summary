@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eclipse Crude Positioning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#5c636b,#9aa6ab);--rule:light-dark(#d9dde0,#2a3538);--teal:light-dark(#0b5d63,#4fb3ba);--up:light-dark(#1d7a3e,#5cc584);--dn:light-dark(#b3261e,#ff7b72);--panel:light-dark(#f4f6f7,#131c1f)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}th{font-weight:600;text-align:right;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 8px;white-space:nowrap}td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+td.dn{color:var(--dn)}td.up{color:var(--up)}
+.scroll{overflow-x:auto}.note{font-size:13px;color:var(--mute);margin:8px 0 0}a{color:var(--teal)}
+.tabs{display:flex;gap:4px;padding:0 max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--panel)}
+.tabs a{display:inline-block;padding:12px 16px;font-size:15px;font-weight:500;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--teal)}.tabs a:hover{color:var(--ink)}
+.top{border-bottom:3px solid var(--teal)}.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.brand{font-weight:600;color:var(--teal);font-size:14px;margin:0 0 6px}
+h1{font-size:clamp(34px,5vw,52px)}.win{color:var(--mute);margin:8px 0 0}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
+.pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pick button,.pick select{font:16px Inter,sans-serif;height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:0 12px;cursor:pointer}
+.pick button:disabled{opacity:.35;cursor:default}.pick :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.pick label{font-size:13px;color:var(--mute);width:100%}
+.find{font-size:clamp(22px,3vw,30px);max-width:48ch;margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border:1px solid var(--rule);border-radius:6px}
+.tile{padding:14px 12px;text-align:center;border-right:1px solid var(--rule)}.tile:last-child{border-right:0}
+.tile span{display:block;font-size:13px;color:var(--mute)}.tile .big{font-size:clamp(24px,2.8vw,32px);margin:4px 0;font-variant-numeric:tabular-nums}
+.tile small{font-size:13px;color:var(--mute)}.tile small.dn{color:var(--dn)}.tile small.up{color:var(--up)}
+ul.chg{max-width:78ch;padding-left:1.2em}ul.chg li{margin:0 0 8px}
+.fig{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:6px;margin:16px 0 0}.fig img{display:block;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .fig{margin:0}
+.sub{color:var(--mute);margin:0 0 12px;max-width:80ch}
+.dl{display:inline-block;margin-top:12px;font-weight:500}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tile{border-bottom:1px solid var(--rule)}.tile:nth-child(2n){border-right:0}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Reports"><a href="./">Morning report</a><a href="positioning.html" aria-current="page">Positioning (COT)</a></nav>
+<header class="band top"><div class="wrap">
+  <div><p class="brand">Eclipse Commodities · Crude desk</p><h1>Crude Positioning Report</h1><p class="win" id="win"></p></div>
+  <div class="pick"><label for="rep">Position date</label><button id="prev" aria-label="Earlier report">‹</button><select id="rep"></select><button id="next" aria-label="Later report">›</button></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2 class="find" id="kick"></h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="scroll" style="margin-top:20px"><table id="mm"></table></div>
+  <p class="note" id="mmnote"></p>
+  <h2 style="margin-top:28px">What changed</h2>
+  <ul class="chg" id="bul"></ul>
+  <div class="fig"><img id="i26" alt="WTI and ICE Brent managed money net length, last 26 reports"></div>
+  <div id="sincebox"><h2 style="margin-top:28px">Since the position date</h2><p id="since" style="max-width:78ch"></p></div>
+  <a class="dl" id="pdf" href="#">Download the PDF</a>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>NYMEX WTI managed money</h2>
+  <p class="sub">Net length against WTI M1 over the last 260 reports, then five-year seasonals.</p>
+  <div class="fig"><img id="wpx" alt="WTI managed money net length and WTI M1 price"></div>
+  <div class="grid" style="margin-top:12px">
+    <div class="fig"><img id="ws1" alt="WTI net length seasonal"></div><div class="fig"><img id="ws2" alt="WTI gross longs seasonal"></div>
+    <div class="fig"><img id="ws3" alt="WTI gross shorts seasonal"></div><div class="fig"><img id="ws4" alt="WTI net over open interest seasonal"></div>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table id="wsea"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>ICE Brent managed money</h2>
+  <p class="sub">Net length against Brent M1 over the last 260 reports, then five-year seasonals.</p>
+  <div class="fig"><img id="bpx" alt="ICE Brent managed money net length and Brent M1 price"></div>
+  <div class="grid" style="margin-top:12px">
+    <div class="fig"><img id="bs1" alt="Brent net length seasonal"></div><div class="fig"><img id="bs2" alt="Brent gross longs seasonal"></div>
+    <div class="fig"><img id="bs3" alt="Brent gross shorts seasonal"></div><div class="fig"><img id="bs4" alt="Brent net over open interest seasonal"></div>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table id="bsea"></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>WTI vs. ICE Brent</h2>
+  <p class="sub">Matched position dates. Brent less WTI net shows where funds prefer to hold length; the M1 spread is Brent M1 less WTI M1 on the same date.</p>
+  <div class="fig"><img id="p1" alt="Net length by market"></div>
+  <div class="fig"><img id="p2" alt="Combined net length and combined gross shorts"></div>
+  <div class="fig"><img id="p3" alt="Brent less WTI net length vs. front-month spread"></div>
+  <p class="note">Sources: CFTC Disaggregated Commitments of Traders, NYMEX WTI-PHYSICAL (067651), futures and options combined; ICE Futures Europe Commitments of Traders, Brent Crude futures and options; Bloomberg CL1 and CO1 settles.</p>
+</div></section>
+
+<script>
+const DATA = {"2026-12-08":{"asof":"2026-12-08","wti":{"date":"2026-12-08","prev":"2026-12-01","oi":2352514,"long":146451,"short":102034,"spread":406306,"net":44417,"noi":0.0188806527825127,"d_oi":17594,"d_long":-526,"d_short":15857,"d_spread":-2253,"d_net":-16383,"d_noi":-0.0071587832581224975,"px":82.29,"px_prev":86.41,"net_pct":0.0842911877394636,"net_min":-29995,"net_max":314519,"long_pct":0.07279693486590039,"long_min":117088,"long_max":338731,"short_pct":0.8505747126436781,"short_min":15296,"short_max":163135,"noi_pct":0.0842911877394636,"noi_min":-0.0125998837856089,"noi_max":0.135260467108534,"net_low_since":"2026-01-13","net_high_since":"2026-12-01","short_high_since":"2026-07-21","long_low_since":"2026-11-24","net_drop_since":"2026-10-06","net_rise_since":"2026-12-01","short_add_since":"2026-03-31","streak":1,"season":{"net":{"mean":129214.4,"low":10745,"high":260064,"prev":10745},"long":{"mean":215417.6,"low":138442,"high":312225,"prev":138442},"short":{"mean":86203.2,"low":52161,"high":127697,"prev":127697},"noi":{"mean":0.05802788312365981,"low":0.00465482793815165,"high":0.100523948768595,"prev":0.00465482793815165}}},"brent":{"date":"2026-12-08","prev":"2026-12-01","oi":2959004,"long":277333,"short":137321,"spread":341694,"net":140012,"noi":0.0473172729742846,"d_oi":53258,"d_long":-19290,"d_short":15962,"d_spread":-9420,"d_net":-35252,"d_noi":-0.012999079521769805,"px":90.75,"px_prev":94.79,"net_pct":0.19540229885057472,"net_min":-12680,"net_max":429853,"long_pct":0.5019157088122606,"long_min":144945,"long_max":471555,"short_pct":0.8620689655172413,"short_min":21855,"short_max":232378,"noi_pct":0.2222222222222222,"noi_min":-0.00410019081408513,"noi_max":0.111273713990695,"net_low_since":"2026-11-24","net_high_since":"2026-12-01","short_high_since":"2026-11-24","long_low_since":"2026-11-17","net_drop_since":"2026-11-10","net_rise_since":"2026-12-01","short_add_since":"2026-11-10","streak":1,"season":{"net":{"mean":131366.2,"low":95025,"high":156924,"prev":107816},"long":{"mean":236161.8,"low":181292,"high":299434,"prev":299434},"short":{"mean":104795.6,"low":67293,"high":191618,"prev":191618},"noi":{"mean":0.04724216081517106,"low":0.0293547887354238,"high":0.0565418790807423,"prev":0.0293547887354238}}},"pair":{"tot":184429,"d_tot":-51635,"diff":95595,"d_diff":-18869,"shorts":239355,"d_shorts":31819,"m1diff":8.459999999999994,"m1diff_prev":8.38000000000001},"years":[2021,2022,2023,2024,2025,2026],"prev_year":2025,"pdf":"Crude Positioning Report - December 8 2026.pdf","sub":"Managed money, futures and options combined. Positions as of Tuesday, December 8, 2026.","kick":"Funds added shorts in both markets as prices fell about $4; WTI managed money net length dropped to its lowest since January.","bullets":["WTI: net length fell 16,383 to 44,417, the biggest weekly drop since October 6 and the lowest net since January 13. It was almost all new shorts (+15,857 to 102,034, the biggest add since March 31); longs were flat (−526).","WTI length is light for the time of year: bottom 8% of the last five years, against a seasonal mean of about 129,000 for this week. Net is just 1.9% of open interest.","ICE Brent: net fell 35,252 to 140,012 on longs cut (−19,290) and shorts added (+15,962). Brent net/OI of 4.7% still sits right on its 5-year seasonal mean.","Combined net fell 51,635 to 184,429 and combined gross shorts rose 31,819 to 239,355. Brent net still exceeds WTI net by 95,595 (−18,869).","Over the report week WTI M1 fell $4.12 to $82.29 and Brent M1 $4.04 to $90.75."],"since":"These positions predate last week's selloff. WTI fell from $82.29 on December 8 to $77.20 on Friday, December 11 (−5.75% that day) and settled Monday at $77.52; Brent went from $90.75 to $84.78. Friday's report, with positions as of December 15, will show whether funds kept selling into that drop."}};
+const keys = Object.keys(DATA).sort();
+const $ = id => document.getElementById(id);
+const M = "−";
+const n0 = v => Math.round(v).toLocaleString("en-US").replace("-", M);
+const sg = v => (v > 0 ? "+" : "") + n0(v);
+const pp = v => (v * 100).toFixed(1).replace("-", M) + "%";
+const cls = v => v > 0 ? "up" : v < 0 ? "dn" : "";
+const fmtD = s => new Date(s + "T12:00:00").toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric"});
+const sel = $("rep");
+keys.slice().reverse().forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = fmtD(k); sel.append(o); });
+function row(cells, tag = "td") { return "<tr>" + cells.map(c => Array.isArray(c) ? `<${tag} class="${c[1]}">${c[0]}</${tag}>` : `<${tag}>${c}</${tag}>`).join("") + "</tr>"; }
+function seaTable(s, r) {
+  const y0 = r.years[0], yp = r.prev_year;
+  let h = row(["This week vs. seasonal", "Latest", `${y0}–${yp} low`, "Mean", "High", yp], "th");
+  [["net", "Net length"], ["long", "Gross longs"], ["short", "Gross shorts"], ["noi", "Net / OI"]].forEach(([k, nm]) => {
+    const f = k == "noi" ? pp : n0, se = s.season[k];
+    h += row([nm, f(s[k]), f(se.low), f(se.mean), f(se.high), f(se.prev)]);
+  });
+  return h;
+}
+function show(k) {
+  const r = DATA[k], w = r.wti, b = r.brent, p = r.pair, img = f => `cot/${k}/${f}`;
+  sel.value = k; history.replaceState(null, "", "#p" + k.replaceAll("-", ""));
+  $("prev").disabled = keys.indexOf(k) == 0; $("next").disabled = keys.indexOf(k) == keys.length - 1;
+  $("win").textContent = r.sub;
+  $("kick").textContent = r.kick || "";
+  const t = [["WTI net", w.net, w.d_net, 1], ["ICE Brent net", b.net, b.d_net, 1], ["Combined net", p.tot, p.d_tot, 1],
+             ["Combined gross shorts", p.shorts, p.d_shorts, -1], ["Brent less WTI net", p.diff, p.d_diff, 1]];
+  $("tiles").innerHTML = t.map(([a, v, d, s]) => `<div class="tile"><span>${a}</span><div class="big">${n0(v)}</div><small class="${cls(d * s)}">${sg(d)} w/w</small></div>`).join("");
+  let h = row(["Managed money", "Net", "Chg", "Longs", "Chg", "Shorts", "Chg", "Spreading", "Chg", "Net / OI"], "th");
+  [["NYMEX WTI", w], ["ICE Brent", b]].forEach(([n, s]) => h += row([n, n0(s.net), [sg(s.d_net), cls(s.d_net)], n0(s.long), [sg(s.d_long), cls(s.d_long)],
+      n0(s.short), [sg(s.d_short), cls(s.d_short)], n0(s.spread), [sg(s.d_spread), cls(s.d_spread)], pp(s.noi)]));
+  $("mm").innerHTML = h;
+  $("mmnote").textContent = `Contracts. Net = longs less shorts; spreading is separate. Open interest: WTI ${n0(w.oi)} (${sg(w.d_oi)}), ICE Brent ${n0(b.oi)} (${sg(b.d_oi)}).`;
+  $("bul").innerHTML = (r.bullets || []).map(x => `<li>${x.replace(/[<>&]/g, c => ({"<": "&lt;", ">": "&gt;", "&": "&amp;"})[c])}</li>`).join("");
+  $("since").textContent = r.since || ""; $("sincebox").hidden = !r.since;
+  $("pdf").href = img(r.pdf);
+  const set = {i26: "cot_26.png", wpx: "wti_px.png", ws1: "wti_s_net.png", ws2: "wti_s_long.png", ws3: "wti_s_short.png", ws4: "wti_s_noi.png",
+    bpx: "brent_px.png", bs1: "brent_s_net.png", bs2: "brent_s_long.png", bs3: "brent_s_short.png", bs4: "brent_s_noi.png",
+    p1: "pair_mkt.png", p2: "pair_comb.png", p3: "pair_rel.png"};
+  for (const [id, f] of Object.entries(set)) $(id).src = img(f);
+  $("wsea").innerHTML = seaTable(w, r); $("bsea").innerHTML = seaTable(b, r);
+}
+sel.onchange = () => show(sel.value);
+$("prev").onclick = () => show(keys[keys.indexOf(sel.value) - 1]);
+$("next").onclick = () => show(keys[keys.indexOf(sel.value) + 1]);
+const hk = location.hash.match(/^#p(\d{4})(\d\d)(\d\d)$/);
+show(hk && DATA[`${hk[1]}-${hk[2]}-${hk[3]}`] ? `${hk[1]}-${hk[2]}-${hk[3]}` : keys[keys.length - 1]);
+</script>
+</body>
+</html>

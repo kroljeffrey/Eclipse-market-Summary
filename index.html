@@ -27,6 +27,12 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{font-weight:600;text
 </style>
 </head>
 <body>
+<style>
+.tabs{display:flex;gap:4px;padding:0 max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--panel)}
+.tabs a{display:inline-block;padding:12px 16px;font-size:15px;font-weight:500;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--teal)}.tabs a:hover{color:var(--ink)}
+</style>
+<nav class="tabs" aria-label="Reports"><a href="./" aria-current="page">Morning report</a><a href="positioning.html">Positioning (COT)</a></nav>
 
 <style>
 .top{border-bottom:3px solid var(--teal)}.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}

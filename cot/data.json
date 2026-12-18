@@ -324,5 +324,169 @@
    "No new ICE data yet. Brent figures are still December 8: net 140,012, down 35,252 on the week. ICE's December 15 positions are due Friday."
   ],
   "since": "WTI has rallied since the December 14 position date, from $77.52 to $80.86 this morning, on the EIA crude draw and the spreading tanker attacks. With funds this light, Friday's reports (WTI as of Wednesday, December 16; Brent as of Tuesday, December 15) will show whether that rally was short-covering."
+ },
+ "2026-12-16": {
+  "asof": "2026-12-16",
+  "brent_asof": "2026-12-15",
+  "pair_asof": "2026-12-15",
+  "wti": {
+   "date": "2026-12-16",
+   "prev": "2026-12-14",
+   "oi": 2280605,
+   "long": 137093,
+   "short": 98693,
+   "spread": 414182,
+   "net": 38400,
+   "noi": 0.0168376373813089,
+   "d_oi": -91465,
+   "d_long": -2281,
+   "d_short": 65,
+   "d_spread": -4070,
+   "d_net": -2346,
+   "d_noi": -0.0003397646346517992,
+   "px": 78.34,
+   "px_prev": 77.52,
+   "net_pct": 0.07633587786259542,
+   "net_min": -29995,
+   "net_max": 314519,
+   "long_pct": 0.03435114503816794,
+   "long_min": 117088,
+   "long_max": 338731,
+   "short_pct": 0.8206106870229007,
+   "short_min": 15296,
+   "short_max": 163135,
+   "noi_pct": 0.08396946564885496,
+   "noi_min": -0.0125998837856089,
+   "noi_max": 0.135260467108534,
+   "net_low_since": "2026-01-06",
+   "net_high_since": "2026-12-14",
+   "short_high_since": "2026-12-08",
+   "long_low_since": "2025-12-02",
+   "net_drop_since": "2026-12-14",
+   "net_rise_since": "2026-12-01",
+   "short_add_since": "2026-12-08",
+   "streak": 3,
+   "season": {
+    "net": {
+     "mean": 121845.8,
+     "low": 11091,
+     "high": 245289,
+     "prev": 11091
+    },
+    "long": {
+     "mean": 213311.2,
+     "low": 150903,
+     "high": 304987,
+     "prev": 150903
+    },
+    "short": {
+     "mean": 91465.4,
+     "low": 58011,
+     "high": 139812,
+     "prev": 139812
+    },
+    "noi": {
+     "mean": 0.05457945962425368,
+     "low": 0.00477457143582827,
+     "high": 0.0955735351130628,
+     "prev": 0.00477457143582827
+    }
+   }
+  },
+  "brent": {
+   "date": "2026-12-15",
+   "prev": "2026-12-08",
+   "oi": 3172008,
+   "long": 264432,
+   "short": 163875,
+   "spread": 396711,
+   "net": 100557,
+   "noi": 0.0317013702361406,
+   "d_oi": 213004,
+   "d_long": -12901,
+   "d_short": 26554,
+   "d_spread": 55017,
+   "d_net": -39455,
+   "d_noi": -0.015615902738143998,
+   "px": 83.17,
+   "px_prev": 90.75,
+   "net_pct": 0.09961685823754789,
+   "net_min": -12680,
+   "net_max": 429853,
+   "long_pct": 0.421455938697318,
+   "long_min": 144945,
+   "long_max": 471555,
+   "short_pct": 0.9310344827586207,
+   "short_min": 21855,
+   "short_max": 232378,
+   "noi_pct": 0.09961685823754789,
+   "noi_min": -0.00410019081408513,
+   "noi_max": 0.111273713990695,
+   "net_low_since": "2026-07-07",
+   "net_high_since": "2026-12-08",
+   "short_high_since": "2026-08-04",
+   "long_low_since": "2025-10-21",
+   "net_drop_since": "2026-11-10",
+   "net_rise_since": "2026-12-08",
+   "short_add_since": "2026-06-16",
+   "streak": 2,
+   "season": {
+    "net": {
+     "mean": 107342.8,
+     "low": 32940,
+     "high": 162273,
+     "prev": 32940
+    },
+    "long": {
+     "mean": 229293.6,
+     "low": 183328,
+     "high": 265318,
+     "prev": 265318
+    },
+    "short": {
+     "mean": 121950.8,
+     "low": 91581,
+     "high": 232378,
+     "prev": 232378
+    },
+    "noi": {
+     "mean": 0.03818728229122038,
+     "low": 0.00833594411526379,
+     "high": 0.0555177506745862,
+     "prev": 0.00833594411526379
+    }
+   }
+  },
+  "pair": {
+   "tot": 141303,
+   "d_tot": -43126,
+   "diff": 59811,
+   "d_diff": -35784,
+   "shorts": 262503,
+   "d_shorts": 23148,
+   "m1diff": 7.090000000000003,
+   "m1diff_prev": 8.459999999999994
+  },
+  "years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "prev_year": 2025,
+  "pdf": "Crude Positioning Report - December 16 2026.pdf",
+  "sub": "Managed money, futures and options combined. WTI: CFTC positions Wed, Dec 16 vs. Mon, Dec 14. Brent: ICE positions Tue, Dec 15 vs. Dec 8. Combined figures pair Brent Dec 15 with WTI Dec 14.",
+  "kick": "Funds went into the rally light and leaning short: Brent net fell 39,455 on fresh shorts, and WTI net slipped to its lowest since early January. That positioning at the lows is what set up this week's stop-outs.",
+  "wti_bullets": [
+   "Net fell 2,346 to 38,400, the third straight drop and the lowest since January 6. Longs fell 2,281; shorts were flat at 98,693. Open interest fell 91,465 on the January roll.",
+   "Net sits in the bottom 8% of the last five years, against a 5-year seasonal mean of about 140,600. WTI M1 rose $0.82 between the dates, to $78.34."
+  ],
+  "brent_bullets": [
+   "Net fell 39,455 to 100,557, the lowest since July 7. This was fresh selling: shorts rose 26,554 to 163,875, the most since August; longs fell 12,901.",
+   "Net is in the bottom 10% of five years. Open interest rose 213,004. Brent M1 fell $7.58 on the week to $83.17, so funds added shorts into the lows."
+  ],
+  "since": "Both markets have rallied hard since the position dates: WTI M1 from $78.34 on Wednesday to about $81.25, and Brent M1 from $83.17 on Tuesday to about $90.56. With WTI length near its lowest of the year and Brent shorts at a four-month high, the move forced short-covering. Next releases: WTI (Monday, December 21 positions) on Wednesday, and Brent (Tuesday, December 22) on Friday, subject to the Christmas holiday schedule."
  }
 }

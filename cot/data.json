@@ -640,8 +640,9 @@
    2026
   ],
   "prev_year": 2025,
+  "focus": "wti",
   "pdf": "Crude Positioning Report - December 21 2026.pdf",
-  "sub": "Managed money, futures and options combined. WTI: CFTC positions Mon, Dec 21 vs. Wed, Dec 16. Brent: ICE positions Dec 15 vs. Dec 8, no update since. Combined pairs Brent Dec 15 with WTI Dec 14.",
+  "sub": "Managed money, futures and options combined. CFTC positions as of Monday, December 21 vs. Wednesday, December 16. ICE Brent has no new data; its last figures follow separately.",
   "kick": "Funds bought WTI into the rally: net length rose 12,266 to 50,666, the biggest gain since early September. New longs did most of the work, short-covering was light, and the position is still small.",
   "wti_bullets": [
    "Net rose 12,266 to 50,666, its highest since December 1, ending a run of three drops. Longs rose 9,273 to 146,366; shorts fell only 2,993 to 95,700. Open interest slipped 3,150.",
@@ -649,8 +650,8 @@
   ],
   "brent_bullets": [
    "No new ICE data yet. As of December 15, net was 100,557, down 39,455 on the week and the lowest since July 7. Shorts rose 26,554 to 163,875, the most since August; longs fell 12,901.",
-   "Brent M1 has risen from $83.17 on that date, so the next ICE report will show how much of that short was covered."
+   "Brent M1 was $83.17 on that date, settled at $93.90 on Tuesday and was about $90.64 at 2:30 p.m. CT today, so the next ICE report will show how much of that short was covered."
   ],
-  "since": "The WTI figures predate Tuesday's rally and today's reversal. February WTI settled at $84.34 on Tuesday, then fell to about $81.42 by 2:30 p.m. CT today, slightly below its December 21 settle. Brent M1 went from $90.61 to $93.90 and back to about $90.64. That leaves the new WTI longs little cushion, while 95,700 shorts leave room for more covering if Gulf supply headlines return. The next CFTC release is Wednesday, December 30. ICE's December 22 Brent positions were not yet out."
+  "since": "These positions predate Tuesday's rally and today's reversal. February WTI settled at $84.34 on Tuesday, then fell to about $81.42 by 2:30 p.m. CT today, slightly below its December 21 settle. That leaves the new longs little cushion, while 95,700 shorts leave room for more covering if Gulf supply headlines return. The next CFTC release is Wednesday, December 30."
  }
 }
